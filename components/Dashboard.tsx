@@ -264,11 +264,11 @@ export default function Dashboard() {
     <section className="dash">
       <div className="dash-head">
         <div>
-          <p className="eyebrow dark">Summit Air · Demo Company</p>
+          <p className="eyebrow dark">Summit Air Heating &amp; Cooling · Denver, CO</p>
           <h1>Lead dashboard</h1>
           <p className="muted">
-            Every quote request in one place. Sample leads are labelled.
-            {storage === "memory-local-only" ? " Local demo storage, resets when the server restarts." : ""}
+            Every quote request in one place, from first message to finished job.
+            {storage === "memory-local-only" ? " Local preview storage, resets when the server restarts." : ""}
           </p>
         </div>
         <div className="dash-head-actions">
@@ -376,7 +376,7 @@ export default function Dashboard() {
                           {isWaiting(lead, now) ? (
                             <span className="chip chip-waiting">{waitingLabel(lead, now)}</span>
                           ) : null}
-                          {lead.isSample ? <span className="chip chip-sample">Sample data</span> : null}
+                          {lead.isSample ? <span className="chip chip-sample">Sample</span> : null}
                         </div>
                         <div className="lead-card-actions">
                           <button
@@ -426,7 +426,7 @@ export default function Dashboard() {
                 <h2>{selected.name}</h2>
                 <p className="muted">
                   {selected.service} · {selected.area} · {relativeAge(selected.createdAt, now)}
-                  {selected.isSample ? " · Sample data" : ""}
+                  {selected.isSample ? " · Sample lead" : ""}
                 </p>
               </div>
               <span className={`badge badge-${statusClass(selected.status)}`}>{selected.status}</span>
@@ -483,7 +483,7 @@ export default function Dashboard() {
 
             <h3>Automation simulations</h3>
             <p className="muted small">
-              These show exactly what the customer would receive. Nothing is really sent in this demo.
+              These show exactly what the customer would receive. Nothing is really sent in this concept demo. In a live setup they connect to your real number and email.
               The Day 1 and Day 3 timeline is accelerated so you can preview it now.
             </p>
             <div className="sim-row">
@@ -552,6 +552,10 @@ export default function Dashboard() {
           <p className="muted">No leads yet. Submit the quote form on the home page to see one appear here.</p>
         )}
       </div>
+      <p className="concept-disclosure dash-disclosure">
+        Concept demo built by Farhan Mazhar. Your business, your branding, your data.
+        Sample leads carry a small Sample mark, and message previews are simulations until connected live.
+      </p>
     </section>
   );
 }

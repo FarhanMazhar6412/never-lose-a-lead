@@ -82,7 +82,7 @@ export function validateLeadInput(raw: unknown): { ok: true; value: LeadInput } 
   return Object.keys(errors).length ? { ok: false, errors } : { ok: true, value };
 }
 
-/* ---------------- seed data (clearly labelled sample) ---------------- */
+/* -------- seed data (sample leads, small Sample mark in dashboard) -------- */
 
 function seedLeads(): Array<Omit<Lead, "id">> {
   const now = Date.now();
@@ -110,9 +110,12 @@ function seedLeads(): Array<Omit<Lead, "id">> {
     };
   };
   return [
-    mk(42, "Jordan Ellis (sample)", "(555) 010-4412", "jordan.sample@example.com", "AC repair", "Riverside", "Emergency, no cooling or heating", "AC stopped blowing cold air this morning. Sample lead for the demo dashboard.", "New"),
-    mk(60 * 5, "Priya Shah (sample)", "(555) 010-7781", "priya.sample@example.com", "Maintenance", "Northgate", "Planning ahead", "Want a seasonal tune-up before summer. Sample lead for the demo dashboard.", "Contacted"),
-    mk(60 * 26, "Marcus Reed (sample)", "(555) 010-9024", "marcus.sample@example.com", "Heating repair", "Old Town", "Soon, within a few days", "Furnace makes a rattling noise at startup. Sample lead for the demo dashboard.", "Job Done"),
+    mk(42, "Jordan Ellis", "(555) 010-4412", "jordan.ellis@example.com", "AC repair", "Aurora", "Emergency, no cooling or heating", "AC stopped blowing cold air this morning. The house is already warming up, so sooner is better.", "New"),
+    mk(60 * 3, "Elena Torres", "(555) 010-6630", "elena.torres@example.com", "AC installation", "Centennial", "Planning ahead", "Our AC is 14 years old and struggling on hot afternoons. Thinking about replacing it before summer.", "New"),
+    mk(60 * 5, "Priya Shah", "(555) 010-7781", "priya.shah@example.com", "Maintenance plan", "Lakewood", "Planning ahead", "Want a seasonal tune-up before summer, and interested in the maintenance plan if it saves the hassle.", "Contacted"),
+    mk(60 * 30, "David Kim", "(555) 010-3157", "david.kim@example.com", "Furnace tune-up", "Westminster", "Soon, within a few days", "Furnace has not been serviced in two years. No problems yet, just want it checked before winter.", "Contacted"),
+    mk(60 * 26, "Marcus Reed", "(555) 010-9024", "marcus.reed@example.com", "Heating repair", "Arvada", "Soon, within a few days", "Furnace makes a rattling noise at startup, then settles down. Heat still works for now.", "Job Done"),
+    mk(60 * 24 * 4, "Sarah Mitchell", "(555) 010-5548", "sarah.mitchell@example.com", "New system quote", "Littleton", "Planning ahead", "Comparing repair versus replace on a 16 year old system. Would like both options priced.", "Job Done"),
   ];
 }
 
@@ -186,9 +189,34 @@ async function pgQuery(sql: string, params: unknown[] = []): Promise<Row[]> {
           created_at TIMESTAMPTZ NOT NULL DEFAULT now()
         );
       `);
-      const count = await pool.query("SELECT COUNT(*)::int AS n FROM leads");
-      if (Number(count.rows[0]?.n ?? 0) === 0) {
-        for (const s of seedLeads()) {
+      // Concept-demo refresh: older deployments seeded sample leads with
+      // "(sample)" in the name. Rename those rows to the realistic sample
+      // identities. Only is_sample rows are touched, never real enquiries.
+      const legacySampleEmails: Record<string, string> = {
+        "jordan.sample@example.com": "jordan.ellis@example.com",
+        "priya.sample@example.com": "priya.shah@example.com",
+        "marcus.sample@example.com": "marcus.reed@example.com",
+      };
+      const seeds = seedLeads();
+      for (const [oldEmail, newEmail] of Object.entries(legacySampleEmails)) {
+        const s = seeds.find((x) => x.email === newEmail);
+        if (!s) continue;
+        await pool.query(
+          `UPDATE leads SET name=$1, email=$2, service=$3, area=$4, message=$5,
+             auto_reply_subject=$6, auto_reply_body=$7
+           WHERE is_sample=true AND email=$8`,
+          [s.name, s.email, s.service, s.area, s.message, s.autoReplySubject, s.autoReplyBody, oldEmail],
+        );
+      }
+      // Insert any missing sample leads (fresh installs get all of them,
+      // existing installs gain the newer ones). Matched by email so a
+      // sample lead the owner already moved keeps its current status.
+      {
+        for (const s of seeds) {
+          const existing = await pool.query(
+            "SELECT id FROM leads WHERE is_sample=true AND email=$1", [s.email],
+          );
+          if (Number(existing.rows.length) > 0) continue;
           const inserted = await pool.query(
             `INSERT INTO leads (name,phone,email,service,area,urgency,message,status,is_sample,auto_reply_status,auto_reply_subject,auto_reply_body,created_at,updated_at)
              VALUES ($1,$2,$3,$4,$5,$6,$7,$8,true,'simulated',$9,$10,$11,$11) RETURNING id`,

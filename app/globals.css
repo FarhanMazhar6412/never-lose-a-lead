@@ -13,7 +13,6 @@ h1{font-size:clamp(2rem,5vw,3.4rem);letter-spacing:-.02em}
 h2{font-size:clamp(1.55rem,3.4vw,2.3rem);letter-spacing:-.01em}
 p{margin:.4em 0 .8em}
 .muted{color:var(--muted)} .small{font-size:.9rem} .optional{color:var(--muted);font-weight:400}
-.demo-banner{background:var(--orange);color:#fff;text-align:center;font-weight:650;font-size:.9rem;padding:.5rem 1rem}
 .site-header{position:sticky;top:0;z-index:20;display:flex;justify-content:space-between;align-items:center;gap:1rem;padding:.8rem clamp(1rem,4vw,3rem);background:rgba(255,255,255,.94);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
 .brand{display:flex;gap:.7rem;align-items:center;text-decoration:none;color:var(--navy)}
 .brand-mark{display:grid;place-items:center;width:42px;height:42px;border-radius:12px;background:var(--navy);color:var(--sky);font-size:1.25rem}
@@ -237,3 +236,27 @@ p{margin:.4em 0 .8em}
   body{padding-bottom:0}
 }
 @media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}.summary-card:hover,.summary-active,.lead-card:hover,.move-btn:hover,.quick-btn:hover{transform:none!important}}
+
+/* realistic concept demo: trust strip, areas, faq, footer, disclosure */
+.trust-strip{display:flex;flex-wrap:wrap;gap:.4rem .8rem;justify-content:center;align-items:center;background:var(--navy);color:#d7e9f6;font-weight:700;font-size:.95rem;padding:.85rem 1rem;text-align:center}
+.why-grid{grid-template-columns:repeat(4,1fr)}
+.why-grid .card{border-top:5px solid var(--sky)}
+.why-grid .card:nth-child(odd){border-top-color:var(--orange)}
+.card-icon svg{display:block}
+.area-chips{list-style:none;display:flex;flex-wrap:wrap;gap:.55rem;padding:0;margin:1.4rem 0 1rem}
+.area-chips li{background:#fff;border:1.5px solid var(--line);border-radius:999px;padding:.45rem 1rem;font-weight:700;color:var(--navy)}
+.faq-list{display:grid;gap:.7rem;margin-top:1.4rem;max-width:52rem}
+.faq-item{background:#fff;border:1.5px solid var(--line);border-radius:14px;padding:.4rem 1.1rem}
+.faq-item summary{cursor:pointer;font-weight:800;color:var(--navy);padding:.75rem 0;list-style-position:outside}
+.faq-item p{color:var(--muted);margin:.1rem 0 .9rem}
+.footer-grid{display:grid;grid-template-columns:1.4fr 1fr 1fr 1fr;gap:1.6rem;max-width:1280px;margin:0 auto}
+.footer-brand{font-size:1.1rem;color:var(--navy);margin:0 0 .3rem}
+.footer-head{font-weight:800;color:var(--navy);margin:0 0 .5rem}
+.footer-list{list-style:none;padding:0;margin:0;display:grid;gap:.4rem}
+.footer-list a{text-decoration:none}
+.footer-list a:hover{text-decoration:underline}
+.concept-disclosure{max-width:1280px;margin:1.8rem auto 0;padding-top:1rem;border-top:1px solid var(--line);font-size:.86rem;color:var(--muted);text-align:center}
+.login-card .concept-disclosure{border-top:0;margin-top:.4rem;padding-top:0}
+.dash-disclosure{text-align:left;margin-top:1.6rem}
+@media (max-width:960px){.why-grid{grid-template-columns:1fr 1fr}.footer-grid{grid-template-columns:1fr 1fr}}
+@media (max-width:640px){.why-grid,.footer-grid{grid-template-columns:1fr}.trust-strip{font-size:.88rem}}

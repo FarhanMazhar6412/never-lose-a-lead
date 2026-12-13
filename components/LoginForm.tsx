@@ -30,12 +30,12 @@ export default function LoginForm({ demoEmail, demoPassword }: { demoEmail: stri
   return (
     <form className="form-card login-card" onSubmit={onSubmit} aria-label="Owner dashboard login">
       <h1>Owner dashboard</h1>
-      <p className="form-sub">Summit Air Heating &amp; Cooling · Demo Company</p>
+      <p className="form-sub">Summit Air Heating &amp; Cooling · Denver, CO</p>
       <div className="demo-login-box">
-        <strong>Public demo login</strong>
+        <strong>Concept demo login</strong>
         <span>Email: {demoEmail}</span>
         <span>Password: {demoPassword}</span>
-        <span className="muted">Shown on purpose so you can test the full system. Sample data only.</span>
+        <span className="muted">Shown on purpose so you can test the full system. Sample leads are marked in the dashboard.</span>
       </div>
       {error ? <p className="form-error" role="alert">{error}</p> : null}
       <label>
@@ -49,6 +49,9 @@ export default function LoginForm({ demoEmail, demoPassword }: { demoEmail: stri
       <button className="btn btn-primary btn-block" type="submit" disabled={busy}>
         {busy ? "Signing in..." : "Sign in to dashboard"}
       </button>
+      <p className="concept-disclosure">
+        Concept demo built by Farhan Mazhar. Your business, your branding, your data.
+      </p>
     </form>
   );
 }

@@ -48,8 +48,8 @@ export default function QuoteForm() {
           <p className="demo-note">A confirmation email was sent to your inbox.</p>
         ) : (
           <p className="demo-note">
-            Demo note: the auto-reply email was generated and saved as a preview in the owner dashboard.
-            No real email was sent in this demo.
+            Concept demo note: the auto-reply email was generated and saved as a preview in the owner dashboard.
+            No real email was sent. In a live setup it goes to the customer instantly.
           </p>
         )}
         <p>Need help sooner? <a href={COMPANY.phoneHref}>Call {COMPANY.phoneDisplay}</a></p>
@@ -95,7 +95,7 @@ export default function QuoteForm() {
         </label>
         <label>
           Town or area
-          <input name="area" autoComplete="address-level2" required aria-describedby={described("area")} placeholder="Riverside" />
+          <input name="area" autoComplete="address-level2" required aria-describedby={described("area")} placeholder="Aurora" />
           {field("area")}
         </label>
       </div>
@@ -114,7 +114,7 @@ export default function QuoteForm() {
       <button className="btn btn-primary btn-block" type="submit" disabled={busy}>
         {busy ? "Sending your request..." : "Get my quote"}
       </button>
-      <p className="form-fine">Demo form for a fictional company. Please do not enter real personal details.</p>
+      <p className="form-fine">Concept demo. Please do not enter real personal details.</p>
     </form>
   );
 }

@@ -3,11 +3,14 @@ export const COMPANY = {
   shortName: "Summit Air",
   phoneDisplay: "(555) 014-2200",
   phoneHref: "tel:+15550142200",
+  city: "Denver, CO",
+  serviceArea: "the Denver metro",
+  hours: "Mon to Fri 7am to 7pm, Sat 8am to 4pm",
 };
 
 export type LeadStatus = "New" | "Contacted" | "Job Done";
 export const STATUSES: LeadStatus[] = ["New", "Contacted", "Job Done"];
-export const SERVICES = ["AC repair", "Heating repair", "Maintenance", "New system quote", "Other"] as const;
+export const SERVICES = ["AC repair", "AC installation", "Heating repair", "Furnace tune-up", "Maintenance plan", "New system quote", "Other"] as const;
 export const URGENCIES = ["Emergency, no cooling or heating", "Soon, within a few days", "Planning ahead"] as const;
 
 export interface LeadLike {
