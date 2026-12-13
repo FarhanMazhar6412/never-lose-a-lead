@@ -279,27 +279,36 @@ export default function Dashboard() {
 
       {error ? <p className="form-error" role="alert">{error}</p> : null}
 
-      <div className="summary-row" aria-label="Lead summary">
-        {summaryCards.map((card) => (
-          <button
-            key={card.key}
-            type="button"
-            className={`${card.className}${focus === card.key ? " summary-active" : ""}`}
-            aria-pressed={focus === card.key}
-            onClick={() => setFocus(focus === card.key ? null : card.key)}
-          >
-            <strong>{card.value}</strong>
-            <span className="summary-label">{card.label}</span>
-            <span className="summary-sub">{card.sub}</span>
-          </button>
-        ))}
+      <div className="summary-row" aria-label="Lead summary. Tap a card to filter the leads below.">
+        {summaryCards.map((card) => {
+          const isActive = focus === card.key;
+          return (
+            <button
+              key={card.key}
+              type="button"
+              className={`${card.className}${isActive ? " summary-active" : ""}`}
+              aria-pressed={isActive}
+              aria-label={`${card.label}: ${card.value}. ${isActive ? "Filtering the leads below. Tap again to show all leads." : "Tap to filter the leads below."}`}
+              onClick={() => setFocus(isActive ? null : card.key)}
+            >
+              <strong>{card.value}</strong>
+              <span className="summary-label">{card.label}</span>
+              <span className="summary-sub">{card.sub}</span>
+              <span className="summary-filter-state" aria-hidden="true">
+                {isActive ? "✓ Filtering" : "Tap to filter"}
+              </span>
+            </button>
+          );
+        })}
       </div>
 
       {focus ? (
-        <p className="focus-chip-row">
+        <p className="focus-chip-row" role="status">
           <span className="focus-chip">
-            Showing: {focusLabels[focus]}
-            <button type="button" onClick={() => setFocus(null)} aria-label="Show all leads">×</button>
+            <span aria-hidden="true">✓</span> Filtering below: {focusLabels[focus]}
+            <button type="button" onClick={() => setFocus(null)} aria-label="Clear filter and show all leads">
+              Show all ×
+            </button>
           </span>
         </p>
       ) : null}
@@ -360,6 +369,9 @@ export default function Dashboard() {
                         </div>
                         <p className="lead-card-meta">{lead.service} · {lead.area}</p>
                         <div className="lead-card-chips">
+                          {selected?.id === lead.id ? (
+                            <span className="chip chip-selected">✓ Selected</span>
+                          ) : null}
                           <span className={chip.className}>{chip.label}</span>
                           {isWaiting(lead, now) ? (
                             <span className="chip chip-waiting">{waitingLabel(lead, now)}</span>
@@ -369,7 +381,7 @@ export default function Dashboard() {
                         <div className="lead-card-actions">
                           <button
                             type="button"
-                            className="move-btn"
+                            className={`move-btn${moveMenuFor === lead.id ? " move-btn-open" : ""}`}
                             aria-haspopup="menu"
                             aria-expanded={moveMenuFor === lead.id}
                             disabled={busy === `move-${lead.id}`}
