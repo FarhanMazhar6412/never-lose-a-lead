@@ -99,6 +99,23 @@ export default function Dashboard() {
     return () => clearInterval(t);
   }, []);
 
+  // Close the Move to menu on outside click or Escape.
+  useEffect(() => {
+    if (moveMenuFor === null) return;
+    function onPointerDown(e: PointerEvent) {
+      if (!(e.target as HTMLElement).closest(".lead-card-actions")) setMoveMenuFor(null);
+    }
+    function onKey(e: KeyboardEvent) {
+      if (e.key === "Escape") setMoveMenuFor(null);
+    }
+    document.addEventListener("pointerdown", onPointerDown);
+    document.addEventListener("keydown", onKey);
+    return () => {
+      document.removeEventListener("pointerdown", onPointerDown);
+      document.removeEventListener("keydown", onKey);
+    };
+  }, [moveMenuFor]);
+
   const load = useCallback(async (keepSelection = true) => {
     const res = await fetch("/api/admin/leads", { cache: "no-store" });
     if (res.status === 401) { router.push("/admin/login"); return; }
@@ -346,7 +363,7 @@ export default function Dashboard() {
                     return (
                       <article
                         key={lead.id}
-                        className={`lead-card${selected?.id === lead.id ? " lead-card-active" : ""}${dragId === lead.id ? " lead-card-dragging" : ""}`}
+                        className={`lead-card${selected?.id === lead.id ? " lead-card-active" : ""}${dragId === lead.id ? " lead-card-dragging" : ""}${moveMenuFor === lead.id ? " lead-card-menu-open" : ""}`}
                         draggable
                         onDragStart={(e) => {
                           setDragId(lead.id);
